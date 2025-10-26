@@ -1,0 +1,18 @@
+import pandas as pd
+ import matplotlib.pyplot as plt
+ import seaborn as sns
+ # Create sample dataset
+ data = {
+    'Country': ['India', 'India', 'India', 'USA', 'USA', 'USA', 'Nigeria', 'Nigeria', 'Nigeria'],
+    'Year': [2020]*9,
+    'Education_Level': ['Primary', 'Secondary', 'Tertiary']*3,
+    'Female_Enrollment': [94, 75, 32, 99, 96, 89, 70, 56, 21],
+    'Male_Enrollment': [96, 78, 39, 98, 94, 85, 79, 67, 33]
+ }
+ df = pd.DataFrame(data)
+ # Calculate gender gap
+ df['Gender_Gap'] = df['Male_Enrollment'] - df['Female_Enrollment']
+ # Visualization 1: Gender Gap by Country and Education Level
+ sns.barplot(x='Country', y='Gender_Gap', hue='Education_Level', data=df, palette='coolwarm')
+ plt.title("Gender Gap in Enrollment by Country and Education Level")
+ plt.show()
